@@ -1,5 +1,5 @@
-include <../Shared Libraries/common_params_and_modules.scad>;
-include <../Shared Libraries/component_shared_modules.scad>;
+include <OpenSCAD-Helper-Library/common_params_and_modules.scad>;
+include <OpenSCAD-Helper-Library/component_shared_modules.scad>;
 include <I3 Mega Placeholders.scad>;
 
 $fn = 36;
@@ -31,8 +31,21 @@ align_extruder_bend_r = 130-15;
 align_extruder_translate_to_bend_axis = stepper_xyz*ident_xyz(0,-1,0)+[0,42/2,0]-[0,0,19]+[0,0,align_extruder_bend_r];
 align_extruder_bend_a = asin(abs(align_extruder_translate_to_bend_axis.y)/align_extruder_bend_r);
 
-direct_drive_mount_v1();
+*/* make 'I3_Mega_Direct_Drive_Mk1' */ rotate([0,180,0]) direct_drive_mount_v1();
 
+// Set the camera - so we can automatically render some screenshots
+$vpt = [0,0,50];
+$vpr = [75,0,-45];
+$vpd = 500;
+*/* make image 'I3_Mega_Direct_Drive_Mk1' */ rotate([90,0,0]) {
+    direct_drive_mount_v1();
+    extruder_placeholder();
+    xcar_placeholder();
+    translate([0,98+40+1/2,0]) top_frame_placeholder(75);
+    translate([0,0,19]) rotate([-90,0,0]) translate([0,0,-15.5+7.5]) pushfitting();
+}
+
+direct_drive_mount_v1();
 
 //Assembly view
 extruder_placeholder();
