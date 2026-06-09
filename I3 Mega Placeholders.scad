@@ -1,3 +1,13 @@
+/*
+ * OpenSCAD I3 Mega Direct Drive Mount
+ * Licenced under CC BY-SA 4.0
+ * By: TSnoad
+ * https://github.com/tsnoad/TBC
+ * https://hackaday.io/project/TBC
+ * https://printables.com/TBC
+ */
+
+
 //top frame placeholder
 module top_frame_placeholder(wid=200) color("#333333") translate([-wid/2,0,45]) rotate([0,90,0]) {
     cylinder_bev(1/2,wid,0,0,[[0,0,0],[0,-40,0]]);
@@ -17,6 +27,48 @@ module xcar_placeholder() translate([0,0,-2]) union() {
                 translate([0,0,bev_m]) cylinder_bev_rad(3,-bev_m+2,0,1);
             }
             translate([0,0,2]) cylinder_bev_co_blind_downwards(0.01,1.5,0,bev_s,0,points_reg_polygon_flat(6)*1);
+        }
+
+        translate([0,0,2]) difference() {
+            union() {
+                difference() {
+                    union() {
+                        cylinder_bev(2,2,bev_s,bev_s,xyz_to_trans([64.5,52,0]/2,gravity_bottom)-outset_to_trans(2));
+
+                        translate([0,-2,0]) rotate([-90,0,0]) cylinder_bev(2,2,bev_s,bev_s,xyz_to_trans([64.5,70.5,0]/2,gravity_bottom)-outset_to_trans(2));
+                    }
+                    translate(-[64.5,0,0]/2+[0,-1,1]*(2+2)) rotate([0,90,0]) {
+                        translate([0,0,-0.01]) cube([1,1,0]*(50)+[0,0,64.5+2*0.01]);                
+                    }
+                }
+
+                translate(-[64.5,0,0]/2+[0,-1,1]*(2+2)) rotate([0,90,0]) intersection() {
+                    difference() {
+                        cylinder_bev(2+2,64.5,bev_s,bev_s);
+                        cylinder_bev_co_through(2,64.5,bev_s,bev_s);
+                    }
+                    cube([1,1,0]*(2+2)+[0,0,64.5]);
+                }
+
+                intersection() {
+                    translate([0,-2-(52-2),0]) rotate([-90,0,0]) cylinder_bev(2,52-2,bev_s,bev_s,xyz_to_trans([64.5,70.5,0]/2,gravity_bottom)-outset_to_trans(2));
+
+                    translate(-[64.5,0,0]/2+[0,-1,1]*(2)) rotate([0,90,0]) cylinder_bev(2,64.5,bev_s,bev_s,xyz_to_trans([70.5+10,52-2,0]/2,gravity_bottomleft)-outset_to_trans(2));
+                }
+            }
+            translate([0,0,19]) rotate([-90,0,0]) {
+                translate([0,0,-2]) cylinder_bev_co_through(8,2,bev_m,bev_m);
+                translate([0,0,-2-10]) cylinder_bev(8+2,10,bev_m,bev_m);
+            }
+        }
+    }
+
+    color("#B5A642") {
+        translate([0,0,19]) rotate([-90,0,0]) {
+            translate([0,0,-52+10]) mirror([0,0,1]) {
+                cylinder_bev(bev_s,10+4,bev_s,bev_s,points_reg_polygon_flat(6)*4);
+                translate([0,0,10+4]) cylinder_bev_stud(1,2,2,0);
+            }
         }
     }
 

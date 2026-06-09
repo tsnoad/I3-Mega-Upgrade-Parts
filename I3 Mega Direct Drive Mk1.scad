@@ -1,3 +1,12 @@
+/*
+ * OpenSCAD I3 Mega Direct Drive Mount
+ * Licenced under CC BY-SA 4.0
+ * By: TSnoad
+ * https://github.com/tsnoad/TBC
+ * https://hackaday.io/project/TBC
+ * https://printables.com/TBC
+ */
+
 include <OpenSCAD-Helper-Library/common_params_and_modules.scad>;
 include <OpenSCAD-Helper-Library/component_shared_modules.scad>;
 include <I3 Mega Placeholders.scad>;
@@ -34,15 +43,18 @@ align_extruder_bend_a = asin(abs(align_extruder_translate_to_bend_axis.y)/align_
 */* make 'I3_Mega_Direct_Drive_Mk1' */ rotate([0,180,0]) direct_drive_mount_v1();
 
 // Set the camera - so we can automatically render some screenshots
-$vpt = [0,0,50];
+$vpt = [0,0,15];
 $vpr = [75,0,-45];
 $vpd = 500;
 */* make image 'I3_Mega_Direct_Drive_Mk1' */ rotate([90,0,0]) {
     direct_drive_mount_v1();
     extruder_placeholder();
     xcar_placeholder();
-    translate([0,98+40+1/2,0]) top_frame_placeholder(75);
-    translate([0,0,19]) rotate([-90,0,0]) translate([0,0,-15.5+7.5]) pushfitting();
+    // translate([0,98+40+1/2,0]) top_frame_placeholder(75);
+    translate([0,0,19]) rotate([-90,0,0]) translate([0,0,-15.5+7.5]) {
+        pushfitting();
+        color("blue") cylinder_bev(2,40);
+    }
 }
 
 direct_drive_mount_v1();
