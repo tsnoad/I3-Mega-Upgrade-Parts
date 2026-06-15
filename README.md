@@ -14,8 +14,6 @@ The solution I settled on is to tilt the extruder backwards, effectively avoidin
 
 There is an additional trade-off from tilting the extruder: the short length of PTFE tube from the extruder now has a bend in it. This will likely introduce back in some of the slop/bowden-tube properties that we're trying to eliminate. But hey, 40mm is better than about 400mm.
 
-Finally, I recommend printing this in PETG or something slightly more heat-tolerant than PLA. My PLA-printed prototype managed to last at least long enough to print the PETG version, but I wouldn't trust it for much longer.
-
 Oh, and P.S, If you use input shaping, don't forget to re-calibrate after you add a few hundred grams of mass to the x-carriage.
 
 <!-- ### Example: [Cylinders](https://github.com/tsnoad/OpenSCAD-Helper-Library/blob/master/examples/cylinders.scad)
@@ -24,6 +22,13 @@ Oh, and P.S, If you use input shaping, don't forget to re-calibrate after you ad
 
 Above: *Comparison of z-axis clearance.* left: *stock bowden extruder;* center: *tilted direct drive mount extruder;* right: *vertical direct drive mount extruder with limited z-clearance*
 
+### Printing the STLs
+
+STL files can be found in the [STL Files](https://github.com/tsnoad/I3-Mega-Upgrade-Parts/tree/master/STL%20Files) folder, or under releases. The STL files are optimised for 0.4mm nozzle. I had some trouble with layer adhesion, so created an STL with an in-build brim that doesn't block any of the screw holes. Finally, I recommend printing this in PETG or something slightly more heat-tolerant than PLA. My PLA-printed prototype managed to last at least long enough to print the PETG version, but I wouldn't trust it for much longer.
+
+### Source Code
+
+OpenSCAD source code is included in the repo, and is *mostly* not a mess... This project also depends on my [OpenSCAD-Helper-Library](https://github.com/tsnoad/OpenSCAD-Helper-Library).
 
 ## Licence
 
