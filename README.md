@@ -4,9 +4,13 @@ A collection of a few upgrade and repair parts that are keeping my aging Anycubi
 
 ## Direct Drive Extruder Mount
 
+![Photo showing the tilted direct drive mount extruder installed on an Anycubic I3 Mega 3d printer](https://github.com/tsnoad/I3-Mega-Upgrade-Parts/raw/refs/heads/master/Images/IMG_0902.jpg)
+
 For a while I've wanted to replace the I3's bowden tube extruder, mainly to be able to print flexible filaments. I don't really want to buy a new stepper motor and extruder of this anchient machine, but some other people have already designed a mount that places the extruder directly above the hot-end. The only problem with this design is that the stepper and filament feed tube will foul the frame of the printer. When I tried this, my z-axis maximum was just 125mm.
 
 The solution I settled on is to tilt the extruder backwards, effectively avoiding the top frame as much as possible. There is still a reduction in printable height, but on my setup I ended up with a z-axis maximum of about 186mm. I strongly advise you check what your printable height will be, rather than just using my number.
+
+![Image rendered by OpenSCAD, showing the tilted direct drive mount extruder mounted to the x-axis carriage](https://github.com/tsnoad/I3-Mega-Upgrade-Parts/raw/refs/heads/master/Images/I3_Mega_Direct_Drive_Mk2.png)
 
 There is an additional trade-off from tilting the extruder: the short length of PTFE tube from the extruder now has a bend in it. This will likely introduce back in some of the slop/bowden-tube properties that we're trying to eliminate. But hey, 40mm is better than about 400mm.
 
@@ -16,10 +20,9 @@ Oh, and P.S, If you use input shaping, don't forget to re-calibrate after you ad
 
 <!-- ### Example: [Cylinders](https://github.com/tsnoad/OpenSCAD-Helper-Library/blob/master/examples/cylinders.scad)
  -->
-![Example of cylinders](https://github.com/tsnoad/I3-Mega-Upgrade-Parts/raw/refs/heads/master/Images/I3_Mega_Direct_Drive_Mk2.png)
+![Image showing a comparison of z-axis clearance of extruder mounts. left: stock bowden extruder; center: tilted direct drive mount extruder; right vertical direct drive mount extruder with limited z-clearance](https://github.com/tsnoad/I3-Mega-Upgrade-Parts/raw/refs/heads/master/Images/I3_Mega_Direct_Drive_Comparison.png)
 
-
-Comparison of z-axis clearance: left. stock bowden extruder; center. tilted direct drive mount extruder; right. vertical direct drive mount extruder with limited z-clearance
+Above: *Comparison of z-axis clearance.* left: *stock bowden extruder;* center: *tilted direct drive mount extruder;* right: *vertical direct drive mount extruder with limited z-clearance*
 
 
 ## Licence
